@@ -1,32 +1,19 @@
 
--- ============================================
--- EventHive - Sample Data
--- ============================================
+-- EventHive sample data
+-- Batch 8 Assignment 3
 
--- 1. Sample Users
+
+-- Sample Users
+
 INSERT INTO users (name, email, password, role)
 VALUES
-(
-    'EventHive Organizer',
-    'organizer@example.com',
-    'sample_hash_placeholder_1',
-    'organizer'
-),
-(
-    'Tamim Attendee',
-    'tamim@example.com',
-    'sample_hash_placeholder_2',
-    'attendee'
-),
-(
-    'Rahim Attendee',
-    'rahim@example.com',
-    'sample_hash_placeholder_3',
-    'attendee'
-);
+('EventHive Organizer', 'organizer@example.com', 'sample_hash_placeholder_1', 'organizer'),
+('Tamim Attendee', 'tamim@example.com', 'sample_hash_placeholder_2', 'attendee'),
+('Rahim Attendee', 'rahim@example.com', 'sample_hash_placeholder_3', 'attendee');
 
 
--- 2. Sample Events
+-- Sample Events
+
 INSERT INTO events (
     title,
     description,
@@ -63,9 +50,8 @@ VALUES
 );
 
 
--- 3. Sample Bookings
--- The booking trigger calculates total_price
--- and updates available seats automatically.
+-- Sample Bookings
+-- Trigger will update seats and total price
 
 INSERT INTO bookings (
     event_id,

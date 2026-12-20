@@ -1,15 +1,8 @@
 
--- ============================================
--- EventHive - Reporting Queries
--- Assignment 3 - Batch 8
--- PostgreSQL
--- ============================================
+-- EventHive Assignment 3
+-- Batch 8
 
-
--- ============================================
 -- Query 1: Booking History
--- Show all bookings, including cancelled bookings
--- ============================================
 
 SELECT
     b.id AS booking_id,
@@ -20,17 +13,13 @@ SELECT
     b.total_price,
     b.status
 FROM bookings b
-INNER JOIN users u
-    ON b.attendee_id = u.id
+INNER JOIN users u ON b.attendee_id = u.id
 INNER JOIN events e
     ON b.event_id = e.id
 ORDER BY b.id ASC;
 
 
--- ============================================
--- Query 2: Events Without Bookings
--- Find events that have no booking history
--- ============================================
+-- Query 2: Events without bookings
 
 SELECT
     e.id AS event_id,
@@ -45,10 +34,7 @@ WHERE NOT EXISTS (
 ORDER BY e.id ASC;
 
 
--- ============================================
--- Query 3: Upcoming Tech Events
--- Find upcoming tech events with available seats
--- ============================================
+-- Query 3: Available tech events
 
 SELECT
     id AS event_id,
@@ -57,16 +43,12 @@ SELECT
     price
 FROM events
 WHERE LOWER(category) = 'tech'
-  AND available_seats >= 1
-  AND date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
+    AND available_seats > 0
+    AND date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
 ORDER BY date ASC, id ASC;
 
 
--- ============================================
--- Query 4: Event Booking Analytics
--- Calculate confirmed bookings, tickets sold,
--- and revenue for events with more than 2 bookings
--- ============================================
+-- Query 4: Booking and revenue
 
 SELECT
     e.id AS event_id,
@@ -76,7 +58,7 @@ SELECT
     SUM(b.total_price) AS revenue
 FROM events e
 INNER JOIN bookings b
-    ON b.event_id = e.id
+    ON e.id = b.event_id
 WHERE b.status = 'confirmed'
 GROUP BY e.id, e.title
 HAVING COUNT(b.id) > 2
